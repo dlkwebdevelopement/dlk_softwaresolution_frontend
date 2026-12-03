@@ -398,7 +398,7 @@ export default function Banner() {
       <Box
         sx={{
           width: "100%",
-          aspectRatio: "16 / 9",
+          aspectRatio: "1920 / 800",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -462,12 +462,12 @@ export default function Banner() {
 
 
 
-      {/* 2. HERO BANNER SLIDER (Full-bleed 16:9 matching Admin 1920x1080) */}
+      {/* 2. HERO BANNER SLIDER (Full-bleed 1920x800 matching Admin crop ratio) */}
       <Box
         sx={{
           position: "relative",
           width: "100%",
-          aspectRatio: "16 / 9",
+          aspectRatio: "1920 / 800",
           overflow: "hidden",
           background: "#ffffff",
         }}
