@@ -130,8 +130,10 @@ const Category = () => {
   // Removed auto-sliding interval and manual scroll logic to use CSS animation
 
   return (
-    <Box sx={{
-      width: "100%",
+    <Box
+      id="explore-categories"
+      sx={{
+        width: "100%",
       background: 'linear-gradient(180deg, #ffffff 0%, #f8faf7 100%)',
       position: 'relative',
       py: 6,

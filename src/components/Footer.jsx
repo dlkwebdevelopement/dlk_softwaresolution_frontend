@@ -515,7 +515,7 @@ const Footer = () => {
                   fontSize: '0.95rem',
                 }}
               >
-                Empowering careers through quality software training with industry experts and 100% placement assistance.
+                DLK Software Solutions provides technology training and practical learning experiences that help learners develop relevant skills and build real-world software projects.
               </Typography>
 
               {/* Contact Info */}

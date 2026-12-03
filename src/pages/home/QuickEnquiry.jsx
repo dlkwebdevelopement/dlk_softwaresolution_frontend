@@ -185,8 +185,10 @@ export default function QuickEnquiry() {
   };
 
   return (
-    <Box sx={{
-      py: { xs: 8, md: 12 },
+    <Box
+      id="quick-enquiry"
+      sx={{
+        py: { xs: 8, md: 12 },
       background: 'linear-gradient(135deg, var(--green-pale) 0%, #ffffff 100%)',
       position: 'relative',
       overflow: 'hidden'

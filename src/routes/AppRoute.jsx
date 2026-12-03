@@ -18,6 +18,15 @@ import QuickEnquiry from "../pages/home/QuickEnquiry";
 import LiveClass from "../pages/home/LiveClasses";
 import Comments from "../pages/home/Comments";
 import WorkshopPage from "../pages/workshop/WorkshopPage";
+import OurProducts from "../pages/home/OurProducts";
+import {
+  HeroIntroSection,
+  AboutAndMissionSection,
+  FeaturedCoursesSection,
+  LearningApproachSection,
+  WhyChooseSection,
+  CallToActionSection,
+} from "../pages/home/HomeContentSections";
 
 // Lazy-loaded routes for optimal initial bundle size and smooth execution
 const Product = lazy(() => import("../pages/product/Product"));
@@ -60,13 +69,18 @@ const AppRoute = () => {
               <>
                 <Navbar />
                 <Banner />
+                <HeroIntroSection />
+                <AboutAndMissionSection />
+                <FeaturedCoursesSection />
+                <Category />
                 <LiveClass />
-
+                <LearningApproachSection />
+                <OurProducts />
                 <WorkshopPage viewMode="scroll" />
                 <Gallerys />
+                <WhyChooseSection />
+                <CallToActionSection />
                 <QuickEnquiry />
-
-                <Category />
                 <Ads />
                 <LogoCarousel />
                 <Comments />
