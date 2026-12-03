@@ -157,16 +157,16 @@ const SlideImage = styled(({ $isActive, ...other }) => <Box {...other} />)(({ $i
 }));
 
 const DotIndicator = styled(({ $active, ...other }) => <Box {...other} />)(({ $active }) => ({
-  width: $active ? 32 : 12,
-  height: 12,
+  width: $active ? 26 : 9,
+  height: 9,
   borderRadius: '24px',
   background: $active
     ? 'linear-gradient(135deg, #3DB843, #2e9133)'
-    : 'rgba(255, 255, 255, 0.2)',
+    : 'rgba(255, 255, 255, 0.35)',
   cursor: 'pointer',
   transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-  border: '2px solid rgba(255, 255, 255, 0.5)',
-  boxShadow: $active ? '0 0 30px rgba(61, 184, 67, 0.4)' : 'none',
+  border: '1.5px solid rgba(255, 255, 255, 0.6)',
+  boxShadow: $active ? '0 0 20px rgba(61, 184, 67, 0.45)' : 'none',
 }));
 
 // Removed BackgroundGlow to optimize performance
@@ -398,8 +398,8 @@ export default function Banner() {
       <Box
         sx={{
           width: "100%",
-          aspectRatio: { xs: "16 / 9", sm: "16 / 8", md: "16 / 7", lg: "21 / 9" },
-          maxHeight: { xs: "240px", sm: "340px", md: "440px", lg: "480px", xl: "520px" },
+          aspectRatio: "16 / 9",
+          maxHeight: { xs: "none", md: "calc(100vh - 125px)" },
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -463,15 +463,15 @@ export default function Banner() {
 
 
 
-      {/* 2. HERO BANNER SLIDER (Reduced Height & Sleek Aspect Ratio) */}
+      {/* 2. HERO BANNER SLIDER (Matches Admin 16:9 / 1920x1080 without cropping) */}
       <Box
         sx={{
           position: "relative",
           width: "100%",
-          aspectRatio: { xs: "16 / 9", sm: "16 / 8", md: "16 / 7", lg: "21 / 9" },
-          maxHeight: { xs: "240px", sm: "340px", md: "440px", lg: "480px", xl: "520px" },
+          aspectRatio: "16 / 9",
+          maxHeight: { xs: "none", md: "calc(100vh - 125px)" },
           overflow: "hidden",
-          background: "#ffffff",
+          background: "#f8fafc",
         }}
       >
         {/* Navigation Arrows - Only show if multiple slides */}
@@ -511,17 +511,34 @@ export default function Banner() {
                 justifyContent: "center",
                 position: "relative",
                 overflow: "hidden",
-                background: "#ffffff",
+                background: "#f8fafc",
               }}
             >
+              {/* Subtle blurred backdrop if viewport constrains height */}
+              <Box
+                aria-hidden="true"
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: `url(${getImgUrl(slide.photoUrl)})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  filter: "blur(24px)",
+                  transform: "scale(1.1)",
+                  opacity: 0.35,
+                  pointerEvents: "none",
+                }}
+              />
               <Box
                 component="img"
                 src={getImgUrl(slide.photoUrl)}
                 alt={slide.title || "DLK Hero Banner"}
                 sx={{
+                  position: "relative",
+                  zIndex: 1,
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
+                  objectFit: "contain",
                   objectPosition: "center",
                   display: "block",
                 }}
@@ -535,15 +552,15 @@ export default function Banner() {
           <Box
             sx={{
               position: "absolute",
-              bottom: { xs: 8, sm: 12, md: 16 },
+              bottom: { xs: 6, sm: 8, md: 10 },
               left: "50%",
               transform: "translateX(-50%)",
               display: "flex",
-              gap: 1.2,
+              gap: 1,
               zIndex: 10,
               background: "rgba(0, 0, 0, 0.35)",
               backdropFilter: "blur(12px)",
-              padding: { xs: "4px 10px", md: "6px 16px" },
+              padding: { xs: "3px 8px", md: "4px 12px" },
               borderRadius: "40px",
               border: "1px solid rgba(255, 255, 255, 0.2)",
             }}
