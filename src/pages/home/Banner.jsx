@@ -399,7 +399,6 @@ export default function Banner() {
         sx={{
           width: "100%",
           aspectRatio: "16 / 9",
-          maxHeight: { xs: "none", md: "calc(100vh - 125px)" },
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -463,15 +462,14 @@ export default function Banner() {
 
 
 
-      {/* 2. HERO BANNER SLIDER (Matches Admin 16:9 / 1920x1080 without cropping) */}
+      {/* 2. HERO BANNER SLIDER (Full-bleed 16:9 matching Admin 1920x1080) */}
       <Box
         sx={{
           position: "relative",
           width: "100%",
           aspectRatio: "16 / 9",
-          maxHeight: { xs: "none", md: "calc(100vh - 125px)" },
           overflow: "hidden",
-          background: "#f8fafc",
+          background: "#ffffff",
         }}
       >
         {/* Navigation Arrows - Only show if multiple slides */}
@@ -511,34 +509,17 @@ export default function Banner() {
                 justifyContent: "center",
                 position: "relative",
                 overflow: "hidden",
-                background: "#f8fafc",
+                background: "#ffffff",
               }}
             >
-              {/* Subtle blurred backdrop if viewport constrains height */}
-              <Box
-                aria-hidden="true"
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  backgroundImage: `url(${getImgUrl(slide.photoUrl)})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  filter: "blur(24px)",
-                  transform: "scale(1.1)",
-                  opacity: 0.35,
-                  pointerEvents: "none",
-                }}
-              />
               <Box
                 component="img"
                 src={getImgUrl(slide.photoUrl)}
                 alt={slide.title || "DLK Hero Banner"}
                 sx={{
-                  position: "relative",
-                  zIndex: 1,
                   width: "100%",
                   height: "100%",
-                  objectFit: "contain",
+                  objectFit: "cover",
                   objectPosition: "center",
                   display: "block",
                 }}
